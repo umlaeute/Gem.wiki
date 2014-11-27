@@ -1,3 +1,5 @@
+![travis-ci build status](https://travis-ci.org/umlaeute/Gem.svg?branch=master)
+![coverity status](https://scan.coverity.com/projects/1832/badge.svg)
 Welcome to the Gem wiki!
 ====
 
