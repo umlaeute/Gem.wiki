@@ -1,12 +1,16 @@
-[![Build Status](https://secure.travis-ci.org/umlaeute/Gem.svg?branch=master)](http://travis-ci.org/umlaeute/Gem)
-[![Coverity Scan Build Status](https://scan.coverity.com/projects/1832/badge.svg)](https://scan.coverity.com/projects/1832)
-
 Welcome to the Gem wiki!
 ====
 
 # Contributing
 
  - [How to contribute](Contributing)
+
+# Continuous Integration
+
+- [![Build Status](https://secure.travis-ci.org/umlaeute/Gem.svg?branch=master)](http://travis-ci.org/umlaeute/Gem)
+
+- [![Coverity Scan Build Status](https://scan.coverity.com/projects/1832/badge.svg)](https://scan.coverity.com/projects/1832)
+
 
 # Building Gem
 
