@@ -1,4 +1,4 @@
-BEFORE YOU READ THIS## 
+BEFORE YOU READ THIS
 
 There is a another (probably more complete) tutorial on [How to build gem on OSX/Mavericks](https://github.com/umlaeute/Gem/wiki/How-to-build-Gem-on-MacOSX-Mavericks).
 
