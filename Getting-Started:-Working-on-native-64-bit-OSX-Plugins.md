@@ -1,4 +1,12 @@
+BEFORE YOU READ THIS## 
+
+There is a another (probably more complete) tutorial on [How to build gem on OSX/Mavericks](https://github.com/umlaeute/Gem/wiki/How-to-build-Gem-on-MacOSX-Mavericks).
+
+You should also check the [How to contribute](https://github.com/umlaeute/Gem/wiki/Contributing) document before contributing...
+
+
 INSTALL PD
+
 Download the newest PD and put in Applications Make sure it is the 64Bit version:
 
 http://msp.ucsd.edu/Software/pd-0.46-5-64bit.mac.tar.gz
