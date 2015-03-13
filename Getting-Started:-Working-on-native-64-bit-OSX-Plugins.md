@@ -22,7 +22,7 @@ INSTALL XCODE COMMAND LINE TOOLS:
 
 You need to download the Xcode Command Line tools. They come with Xcode but if you don't want to install full Xcode development package, you can run the following in a terminal:
 
-$ xcode-select --install
+`$ xcode-select --install`
 
 …and then click Install rather than Get Xcode.
 
@@ -31,53 +31,53 @@ INSTALL HOMEBREW:
 
 Install Homebrew by pasting the following in a terminal:
 
-$ ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
+`$ ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"`
 
 If you have not installed Xcode command line tools you will be asked to install. This might take a few minutes. 
 
 
 INSTALL SOME NEEDED PACKAGES:
 
-$ brew install git pkg-config gettext imagemagick ftgl automake
+`$ brew install git pkg-config gettext imagemagick ftgl automake`
 
 You will have to “link” gettext with:
 
-$ brew link gettext --force
+`$ brew link gettext --force`
 
 
 SET UP A “DEVELOPMENT” DIRECTORY:
 
-$ mkdir ~/Development
-$ cd ~/Development
+`$ mkdir ~/Development`
+`$ cd ~/Development`
 
 
 CLONE GEM FROM GITHUB:
 
-$ git clone https://github.com/YOURACCOUNT/Gem.git
-$ cd Gem
+`$ git clone https://github.com/YOURACCOUNT/Gem.git`
+`$ cd Gem`
 
 
 BUILDING PROCESS:
 
-$ ./autogen.sh
-$ ./configure --without-QuickTime-framework --without-Carbon-framework --with-defaultwindow=gemcocoawindow --with-pd=/Applications/Pd-0.46-5-64bit.app/Contents/Resources
+`$ ./autogen.sh`
+`$ ./configure --without-QuickTime-framework --without-Carbon-framework --with-defaultwindow=gemcocoawindow --with-pd=/Applications/Pd-0.46-5-64bit.app/Contents/Resources`
 
 
 MAKE AND INSTALL GEM:
 
 This should install Gem in ~/Library/Pd so when you open Pd and add the Gem library you will see the library has loaded.
 
-$ make CPPFLAGS=$(pkg-config --cflags freetype2) 2> errorfile.txt
-$ DEST=~/Library/Pd && make install libdir=${DEST} prefix=${DEST}/Gem/stuff
+`$ make CPPFLAGS=$(pkg-config --cflags freetype2) 2> errorfile.txt`
+`$ DEST=~/Library/Pd && make install libdir=${DEST} prefix=${DEST}/Gem/stuff`
 
 
 AVFOUNDATION
 
 In ~/Development/Gem you should see a “plugins” folder where the filmAVFoundation folder/plugin is located. That is what needs work. At the moment it does NOT work. You should be able to figure out what the code does, figure out why it is not working, potentially fix the problems and recompile Gem until the plugin does work. Use some of the other working plugins such as filmGMERLIN and filmDARWIN as examples. There is little to no documentation on how plugins are coded but working ones should be pretty clear examples.
 
-COMMITT CHANGES
+COMMIT CHANGES
 
 Once you have started working on it commit your changes regularly:
 
-$ git commit -m “THIS IS WHERE YOUR CUSTOM COMMIT MESSAGE GOES”
+`$ git commit -m “THIS IS WHERE YOUR CUSTOM COMMIT MESSAGE GOES”`
 
