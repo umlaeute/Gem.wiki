@@ -59,6 +59,8 @@ Note that there are 32-bit and 64-bit version of Pure Data.
 But 64-bit Pd-extended is not well supported for now.
 So maybe 32-bit is a good choice at first.
 
+Also if your Pd installation is named "Pd-0.47-1-64bit.app" etc. you will have to rename the app "Pd.app" for Gem to automatically find m_pd.h when issuing ./configure
+
 ### get Gem's sources
 
 ~~~~bash
