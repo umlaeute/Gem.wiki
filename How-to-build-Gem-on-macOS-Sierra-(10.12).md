@@ -8,7 +8,7 @@ Requirements
 You need to download the *Xcode Command Line tools*. They come with Xcode but if
 you don't want to install full Xcode development package, you can run the
 following in a terminal:
-~~~~bash
+~~~~
 $ xcode-select --install
 ~~~~
 and then click *Install* rather than *Get Xcode*.
@@ -21,7 +21,7 @@ you want to install third-party libraries.
 
 To install it, paste the command from their homepage:
 
-~~~bash
+~~~
 /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
 ~~~
 
@@ -29,19 +29,19 @@ To install it, paste the command from their homepage:
 
 `pkg-config` eases the use of various development packages:
 
-~~~~bash
+~~~~
 $ brew install pkg-config
 ~~~~
 
 You will need `automake` to make it happen:
 
-~~~bash
+~~~
 $ brew install automake
 ~~~
 
 And finally you also need the GNU tool `gettext`:
 
-~~~bash
+~~~
 $ brew install gettext
 ~~~
 
@@ -64,7 +64,7 @@ Cloning Gem
 
 When working with git repositories, having a ~/Developer directory is nice. You
 can create it in Finder, or in Terminal:
-~~~bash
+~~~
 $ cd
 $ mkdir Developer
 $ cd Developer
@@ -90,7 +90,7 @@ with the least and go from there.
 
 To build Gem with support for jpeg and tiff images:
 
-~~~~bash
+~~~~
 $ brew install jpeg libtiff
 ~~~~
 
@@ -102,7 +102,7 @@ https://github.com/umlaeute/Gem/issues/134)
 
 If you want to render fancy 3D fonts and such:
 
-~~~bash
+~~~
 $ brew install ftgl
 ~~~
 
@@ -111,9 +111,9 @@ $ brew install ftgl
 macOS comes with an OpenGL framework but you can enable other outputs by adding
 some libraries:
 
-~~~~bash
+~~~
 $ brew install sdl homebrew/versions/glfw2 homebrew/versions/glfw3
-~~~~
+~~~
 
 Configuring
 -----------
@@ -128,10 +128,10 @@ yourself. However, the provided `autogen.sh` won't work, because it expects
 `gettext` to be in your `PATH` (which it should not be). But since you installed
 it via Homebrew, you can prepare the installation anyway.
 
-~~~~bash
+~~~
 $ /usr/local/opt/gettext/bin/gettextize
 $ autoreconf --install --verbose
-~~~~
+~~~
 
 (n.b. this does exactly what `autogen.sh` would have done anyway.)
 
@@ -184,7 +184,7 @@ And since you're dealing with a Cocoa GUI, you want the following:
 ### Finally...
 
 Your complete configure command will look something like this:
-~~~bash
+~~~
 $ ./configure --without-QuickTime-framework --without-Carbon-framework --without-ImageMagick --with-pd=/Applications/Pd.app/Contents/Resources --with-defaultwindow=gemcocoawindow
 ~~~
 
@@ -193,8 +193,7 @@ If all goes off without a hitch, you can move on to...
 ### Build and Install
 
 Then build with:
-
-~~~bash
+~~~
 $ make
 ~~~
 
@@ -208,7 +207,7 @@ This installs in the default Pd externals location. You might think that just
 specifying `prefix=~/Library/pd` should be enough (and it should) but for some
 reason it's not. So:
 
-~~~bash
+~~~
 make install libdir=~/Library/Pd/ prefix=~/Library/Pd/Gem/stuff
 ~~~
 
