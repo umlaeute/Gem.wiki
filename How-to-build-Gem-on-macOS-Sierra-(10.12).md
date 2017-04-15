@@ -1,5 +1,11 @@
 This document describes how to build Gem on macOS Sierra (10.12).
 
+It's worth nothing that Gem is currently in a kind of limbo as far as video playback
+on recent macOS releases. This is because Apple depreciated the QuickTime framework
+many years ago in favour of the AVFoundation framework, however the transition is not
+easy and will require some hard work from very generous developers. So, in the meantime,
+you can build Gem on macOS Sierra, but you won't get video.
+
 Requirements
 ------------
 
