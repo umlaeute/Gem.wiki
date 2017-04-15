@@ -98,7 +98,7 @@ At the time of writing, building Gem with ImageMagick installed will fail, so
 avoid installing that for the moment. (See
 https://github.com/umlaeute/Gem/issues/134)
 
-#### Fonts
+### Fonts
 
 If you want to render fancy 3D fonts and such:
 
@@ -106,7 +106,7 @@ If you want to render fancy 3D fonts and such:
 $ brew install ftgl
 ~~~
 
-#### Output
+### Output
 
 macOS comes with an OpenGL framework but you can enable other outputs by adding
 some libraries:
