@@ -18,7 +18,7 @@ and then click `Install` rather than `Get Xcode`.
 
 ### Homebrew
 
-[brew](http://brew.sh) is a package manager for OSX that provides various
+[Homebrew](http://brew.sh) is a package manager for OSX that provides various
 libraries. It is not strictly necessary to build Gem, but it comes in handy if
 you want to install third-party libraries.
 
