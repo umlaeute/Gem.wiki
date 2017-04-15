@@ -1,6 +1,3 @@
-How to build Gem on Mac OS X Mavericks 
-======================================
-
 This document describes how to build Gem on macOS Sierra (10.12).
 
 Requirements
@@ -21,6 +18,12 @@ and then click `Install` rather than `Get Xcode`.
 [Homebrew](http://brew.sh) is a package manager for OSX that provides various
 libraries. It is not strictly necessary to build Gem, but it comes in handy if
 you want to install third-party libraries.
+
+To install it, paste the command from their homepage:
+
+~~~bash
+/usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
+~~~
 
 ### Build Dependencies
 
