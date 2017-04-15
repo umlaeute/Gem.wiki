@@ -11,7 +11,7 @@ following in a terminal:
 ~~~~bash
 $ xcode-select --install
 ~~~~
-and then click `Install` rather than `Get Xcode`.
+and then click *Install* rather than *Get Xcode*.
 
 ### Homebrew
 
