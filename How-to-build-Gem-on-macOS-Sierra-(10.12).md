@@ -206,15 +206,20 @@ $ make
 And you're finally ready to install Gem! The default will install in
 `/usr/local`, which is not very user-friendly, so we will add:
 ~~~
+    libdir=~/Library/Pd/ prefix=/Applications/Pd.app/Contents/Resources
+~~~
+This installs all the Gem externals in the usual Pd externals location, but installs
+the Gem library itself *inside* Pd.app. If you'd rather keep Gem outside the Pd.app
+you can use the less aesthetically pleasing:
+~~~
     libdir=~/Library/Pd/ prefix=~/Library/Pd/Gem/stuff
 ~~~
+n.b. This means the library files will show up in the help browser, which is annoying.
+The choice is yours.
 
-This installs in the default Pd externals location. You might think that just
-specifying `prefix=~/Library/pd` should be enough (and it should) but for some
-reason it's not. So:
-
+To finally install Gem:
 ~~~
-make install libdir=~/Library/Pd/ prefix=~/Library/Pd/Gem/stuff
+make install libdir=~/Library/Pd/ prefix=/Applications/Pd.app/Contents/Resources
 ~~~
 
 Enabling in Pd
