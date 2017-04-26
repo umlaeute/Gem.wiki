@@ -158,11 +158,9 @@ by adding:
 ~~~
 to your final configure command.
 
-Since ImageMagick currently causes the build to fail, you need to disable that
-too:
-~~~
-    --without-ImageMagick
-~~~
+~~Since ImageMagick currently causes the build to fail, you need to disable that too:~~
+~~--without-ImageMagick~~
+
 
 If you chose not to install `ftgl`:
 ~~~
@@ -191,7 +189,7 @@ And since you're dealing with a Cocoa GUI, you want the following:
 
 Your complete configure command will look something like this:
 ~~~
-$ ./configure --without-QuickTime-framework --without-Carbon-framework --without-ImageMagick --with-pd=/Applications/Pd.app/Contents/Resources --with-defaultwindow=gemcocoawindow
+$ ./configure --without-QuickTime-framework --without-Carbon-framework --with pd=/Applications/Pd.app/Contents/Resources --with-defaultwindow=gemcocoawindow
 ~~~
 
 If all goes off without a hitch, you can move on to...
