@@ -118,7 +118,7 @@ macOS comes with an OpenGL framework but you can enable other outputs by adding
 some libraries:
 
 ~~~
-$ brew install sdl homebrew/versions/glfw2 homebrew/versions/glfw3
+$ brew install sdl glfw glfw@2
 ~~~
 
 Configuring
