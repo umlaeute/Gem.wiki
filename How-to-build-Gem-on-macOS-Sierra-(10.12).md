@@ -100,9 +100,9 @@ To build Gem with support for jpeg and tiff images:
 $ brew install jpeg libtiff
 ~~~~
 
-At the time of writing, building Gem with ImageMagick installed will fail, so
+~~At the time of writing, building Gem with ImageMagick installed will fail, so
 avoid installing that for the moment. (See
-https://github.com/umlaeute/Gem/issues/134)
+https://github.com/umlaeute/Gem/issues/134)~~
 
 ### Fonts
 
@@ -159,7 +159,7 @@ by adding:
 to your final configure command.
 
 ~~Since ImageMagick currently causes the build to fail, you need to disable that too:~~
-~~--without-ImageMagick~~
+~~`--without-ImageMagick`~~
 
 
 If you chose not to install `ftgl`:
