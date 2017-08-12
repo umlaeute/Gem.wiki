@@ -45,6 +45,11 @@ You will need `automake` to make it happen:
 $ brew install automake
 ~~~
 
+The autoconfig will expect `libtool` to be installed:
+~~~
+$ brew install libtool
+~~~
+
 And finally you also need the GNU tool `gettext`:
 
 ~~~
