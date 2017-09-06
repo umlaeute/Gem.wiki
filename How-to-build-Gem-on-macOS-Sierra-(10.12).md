@@ -220,9 +220,14 @@ you can use the less aesthetically pleasing:
 n.b. This means the library files will show up in the help browser, which is annoying.
 The choice is yours.
 
-To finally install Gem:
+To finally install Gem in ~/Library/Pd/:
 ~~~
 make install libdir=~/Library/Pd/ prefix=/Applications/Pd.app/Contents/Resources
+~~~
+
+OR to install to ~/Documents/Pd/externals/ (created by Deken >= 0.48.0)
+~~~
+make install libdir=~/Documents/Pd/externals/ prefix=~/Documents/Pd/externals/Gem/stuff
 ~~~
 
 Enabling in Pd
