@@ -9,6 +9,21 @@ you can build Gem on macOS Sierra, but you won't get video.
 Requirements
 ------------
 
+### macOS Sierra
+You obviously need macOS Sierra.
+If you want to keep your working OS clean of your experiments, you can do all
+the following in a Virtual Machine, e.g. using [Vagrant](https://www.vagrantup.com/)
+(which wraps virtualisation software like `parallels` or `virtualbox`)
+and [this Vagrant box](https://app.vagrantup.com/jhcook/boxes/macos-sierra).
+
+~~~sh
+$ vagrant init jhcook/macos-sierra
+$ vagrant up
+$ vagrant ssh
+~~~
+
+Note, that macOS must only only run on Apple-branded computers.
+
 ### Xcode Command Line Tools
 
 You need to download the *Xcode Command Line tools*. They come with Xcode but if
