@@ -107,7 +107,7 @@ Also the commit message should be understandable without knowing too much contex
 > Closes #42
 
 probably indicates that it closes bug#42, but who does the enumeration?
-Gem uses multiple issue trackees
+Gem uses multiple issue trackers
 (e.g. Github (one tracker for each forked repository!),
 sourceforge (separate trackers for bugs, feature requests,...)
 my personal todo lists),
@@ -115,21 +115,28 @@ it should be clear which one you are referring to.
 
 A *GOOD* commit message should consist of a terse subject (~50 characters), and
 (optionally) a blank line followed by a paragraph explaining in more detail what
-the patch does.
+the patch does. Each line in the paragraph should not exceed ~80 characters.
 
 A proper commit message might look like:
-> Fixed memory leak when foo::setName() exits early
->
-> Thanks to C++ types, we do not have to worry about the memory being freed
-> when the function exits early.
-> Closes https://github.com/umlaeute/Gem/issues/666
-> also
-> Closes https://sourceforge.net/projects/pd-gem/bugs/42
+
+~~~git
+Fixed memory leak when foo::setName() exits early
+
+Thanks to C++ types, we do not have to worry about the memory being freed
+when the function exits early.
+Closes https://github.com/umlaeute/Gem/issues/666
+also
+Closes https://sourceforge.net/projects/pd-gem/bugs/42
+~~~
 
 ### git branching
 Try to avoid forking from branches other than master.
 Esp. avoid branches on top of branches.
-Before committing a pull request, make sure that your branch applies clean to current master.
+However, do give your branch a descriptive name like `bugfix/foo_memleak` or `feature/gige` (do *not* use ~~`master`~~).
+
+Use separate branches for each bugfix/featurerequest/... - the more (unrelated) stuff gets crammed into a single PR the harder it gets to review it and the more likely it will not be accepted.
+
+Before committing a pull request, make sure that your branch applies cleanly to current master.
 
 
 
