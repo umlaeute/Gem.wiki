@@ -205,11 +205,21 @@ And since you're dealing with a Cocoa GUI, you want the following:
     --with-defaultwindow=gemcocoawindow
 ~~~
 
+OR And since you're dealing with a MacOS GUI, you want the following:
+~~~
+    --with-defaultwindow=gemmacoswindow
+~~~
+
 ### Finally...
 
-Your complete configure command will look something like this:
+Your complete configure command will look something like this (w/ Cocoa Window):
 ~~~
 $ ./configure --without-QuickTime-framework --without-Carbon-framework --with-pd=/Applications/Pd.app/Contents/Resources --with-defaultwindow=gemcocoawindow
+~~~
+
+OR something like this (w/ MacOS Window):
+~~~
+$ ./configure --without-QuickTime-framework --without-Carbon-framework --with-pd=/Applications/Pd.app/Contents/Resources --with-defaultwindow=gemmacoswindow
 ~~~
 
 If all goes off without a hitch, you can move on to...
