@@ -5,9 +5,9 @@ this page contains a tabular list of the availability of plugins, depending on t
 
 # film plugins
 
-| *plugin*                               | linux (Debian/64bit) | OSX (10.9/6bit) | W7 (32bit/MinGW) | W7 (32bit/MSVC)² |
+| *plugin*                               | linux (Debian/64bit) | OSX (10.9/64bit) | W7 (32bit/MinGW) | W7 (32bit/MSVC)² |
 | -------------------------------------- |:--------------------:|:---------------:|:----------------:|:----------------:|
-|  [filmAVFoundation](filmAVFoundation)  | n/a                  | n/a             | n/a              | n/a              |
+|  [filmAVF](filmAVF)  | n/a                  | OK             | n/a              | n/a              |
 |  [filmAVI](filmAVI)                    | n/a                  | n/a             | ??               | build but can't play video ?|
 |  [filmAVIPLAY](filmAVIPLAY)            | OK                   | ??              | ??               | ??               |
 |  [filmDarwin](filmDarwin)              | n/a                  | **KO**          | n/a              | n/a              |
@@ -50,8 +50,9 @@ note: currently all model-loading plugins are broken (at least for multicontext 
 
 # video plugins
 
-| *plugin*                         | linux (Debian/64bit) | OSX (10.9/6bit) | W7 (32bit/MinGW) | W7 (32bit/MSVC)² |
-| -------------------------------- |:--------------------:|:---------------:|:----------------:|:----------------:|
+| *plugin*                        | linux (Debian/64bit) | OSX (10.9/64bit) | W7 (32bit/MinGW) | W7 (32bit/MSVC)² |
+| ------------------------------- |:--------------------:|:----------------:|:----------------:|:----------------:|
+|  [videoAVF](videoAVF)            | n/a                  | OK              | n/a              | n/a              |
 |  [videoAVT](videoAVT)            | ?OK? (current??)     | n/a             | ??               | build and load but no device to test|
 |  [videoDarwin](videoDarwin)      | n/a                  | ??              | n/a              | n/a              |
 |  [videoDC1394](videoDC1394)      | OK                   | ??              | ??               | ??               |
