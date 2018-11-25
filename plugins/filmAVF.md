@@ -1,9 +1,12 @@
-filmAVFoundation
-===
+filmAVF
+=======
 
-movie loader using AVFoundation-framework (OSX)
+movie loader using AVFoundation-framework (OSX).
+
+this plugin allows to play back movies on modern OSX (aka macOS) 64bit.
 
 # Status
 
-This plugin is currently in the make.
-It does **not work** yet.
+Initial plugin implemented by Dan Wilcox :hooray:
+
+No known issues so far (but not very well tested)
