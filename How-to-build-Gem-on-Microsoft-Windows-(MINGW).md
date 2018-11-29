@@ -50,8 +50,11 @@ I installed Pd-vanilla and unzipped it into `C:\Programme\pd\`.
 I will use this path in the rest of the tutorial.
 
 
-Note that you probably should choose a path that **does not** contain spaces.
+Note that you probably should (read: **must**) choose a path that **does not** contain spaces.
 E.g. ~~`C:\Program Files\pd\`~~ is bad, it's better to use `C:\pd\`.
+
+
+Also note that (recent?) versions of Pd (e.g. `0.49-0`) include some incompatible microsoft visual studio DLLs (`msvcr90.dll` and `msvcrt.dll`) in the `...\pd\bin\ directory which are known to break building Gem. For now, the easiest solution seems to be to just move these two files out of the way (e.g. create a `...\pd\bin\tmp` folder and move them there). These two files must gone both during the `configure` stage and the `build` stage of Gem.
 
 ### Gem
 
