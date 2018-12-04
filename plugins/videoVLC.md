@@ -13,10 +13,19 @@ feed.
 
 # building the plugin
 
-#### autotools
+#### Windows
 If `./configure` does not automatically detect your installation of `libvlc`,
 you can help it by passing the following flags (adjust paths to your system):
 ~~~bash
-        --with-libvlc-CFLAGS="-I/c/Programme/VideoLAN/VLC/sdk/include" \
-        --with-libvlc-LIBS="-L/c/Programme/VideoLAN/VLC/sdk/lib -lvlc"
+--with-libvlc-CFLAGS="-I/c/Programme/VideoLAN/VLC/sdk/include" \
+--with-libvlc-LIBS="-L/c/Programme/VideoLAN/VLC/sdk/lib -lvlc"
+~~~
+
+#### macOS
+
+If `./configure` does not automatically detect your installation of `libvlc`,
+you can help it by passing the following flags (adjust paths to your system):
+~~~bash
+--with-libvlc-CFLAGS="-I/Applications/VLC.app/Contents/MacOS/include" \
+--with-libvlc-LIBS="-L/Applications/VLC.app/Contents/MacOS/ -lvlc"
 ~~~
