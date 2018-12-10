@@ -27,7 +27,7 @@ If `./configure` does not automatically detect your installation of `libvlc`,
 you can help it by passing the following flags (adjust paths to your system):
 ~~~bash
 --with-libvlc-CFLAGS="-I/Applications/VLC.app/Contents/MacOS/include" \
---with-libvlc-LIBS="-L/Applications/VLC.app/Contents/MacOS/ -lvlc"
+--with-libvlc-LIBS="-Wl,-rpath,/Applications/VLC.app/Contents/MacOS/ -L/Applications/VLC.app/Contents/MacOS/ -lvlc"
 ~~~
 
 note: it seems that current VLC-packages for macOS are 64bit only. This 
