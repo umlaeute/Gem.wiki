@@ -24,6 +24,17 @@ $ vagrant ssh
 
 Note, that macOS must only only run on Apple-branded computers.
 
+### Pure Data
+
+You need a recent version of `Pure Data` (Pd). The latest one can be found on
+[http://puredata.info/downloads](http://puredata.info/downloads).
+
+Pd-extended is long dead and only your grandpa runs 32-bit software. The 64-bit
+version of Pd is what you want.
+
+The downloaded app will be called something like "Pd-0.49-1.app" but you
+can safely rename this to "Pd.app" because we're not animals.
+
 ### Xcode Command Line Tools
 
 You need to download the *Xcode Command Line tools*. They come with Xcode but if
@@ -46,7 +57,16 @@ To install it, paste the command from their homepage:
 /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
 ~~~
 
-### Build Dependencies
+## Build Dependencies, the easy way
+
+With a recent enough `brew` installation, you can install most dependencies with a single command:
+
+~~~
+$ brew bundle --no-upgrade --file=.git-ci/macOS.brew
+~~~
+
+
+### Build Dependencies, the hard way
 
 `pkg-config` eases the use of various development packages:
 
@@ -74,17 +94,6 @@ $ brew install gettext
 (There is some advice floating about to `--force` link `gettext`. *Do not do
 this!* You risk making your system unstable.)
 
-### Pure Data
-
-You need a recent version of `Pure Data` (Pd). The latest one can be found on
-[http://puredata.info/downloads](http://puredata.info/downloads).
-
-Pd-extended is long dead and only your grandpa runs 32-bit software. The 64-bit
-version of Pd is what you want.
-
-The downloaded app will be called something like "Pd-0.47-1-64bit.app" but you
-can safely rename this to "Pd.app" because we're not animals.
-
 Cloning Gem
 -----------
 
@@ -105,6 +114,9 @@ $ cd Gem
 
 Third-party Plug-ins
 --------------------
+
+> If you've followed the instructions in "Build Dependencies, the easy way",
+> you already have all those things installed. No need to do it again.
 
 Gem has a plug-in system which adds functionality depending on installed
 libraries.
@@ -171,18 +183,19 @@ The *Carbon* framework was deprecated in OS X 10.8 (released in 2012).
 The *QuickTime* framework was deprecated in OS X 10.9 (released in 2013).
 
 Neither of these frameworks are available on 64-bit systems. To appropriately
-configure the build chain for Gem, you will *need* to disable these frameworks
+configure the build chain for Gem, you used to *need* to disable these frameworks
 by adding:
 ~~~
     --without-QuickTime-framework --without-Carbon-framework
 ~~~
-to your final configure command.
+to your final configure command. Luckily, the configure script will detect
+automatically, whether it can use these frameworks.
 
 ~~Since ImageMagick currently causes the build to fail, you need to disable that too:~~
 ~~`--without-ImageMagick`~~
 
 
-If you chose not to install `ftgl`:
+If you chose not to install `ftgl` (but why would you?):
 ~~~
     --without-ftgl
 ~~~
@@ -193,33 +206,33 @@ chain can find Pd, which will be something like:
     --with-pd=/Applications/Pd.app/Contents/Resources
 ~~~
 Keep in mind that your Pd.app might be called something funky like
-"Pd-0.47-1-64bit.app" if you haven't renamed it.
+"Pd-0.49-1.app" if you haven't renamed it.
 
 If you have Pd.app installed in ~/Applications you want:
 ~~~
     --with-pd=$HOME/Applications/Pd.app/Contents/Resources
 ~~~
 
-And since you're dealing with a Cocoa GUI, you want the following:
-~~~
-    --with-defaultwindow=gemcocoawindow
-~~~
-
-OR And since you're dealing with a MacOS GUI, you want the following:
+And since you're dealing with a MacOS GUI, you want the following:
 ~~~
     --with-defaultwindow=gemmacoswindow
 ~~~
 
+OR since you prefer a different window toolkit like GLFW3, you want the following:
+~~~
+    --with-defaultwindow=gemglfw3window
+~~~
+
 ### Finally...
 
-Your complete configure command will look something like this (w/ Cocoa Window):
+Your complete configure command will look something like this (w/ MacOS Window):
 ~~~
-./configure --without-QuickTime-framework --without-Carbon-framework --with-pd=/Applications/Pd.app/Contents/Resources --with-defaultwindow=gemcocoawindow
+./configure --with-pd=/Applications/Pd.app/Contents/Resources --with-defaultwindow=gemmacoswindow
 ~~~
 
-OR something like this (w/ MacOS Window):
+OR something like this (w/ GLFW3 Window):
 ~~~
-./configure --without-QuickTime-framework --without-Carbon-framework --with-pd=/Applications/Pd.app/Contents/Resources --with-defaultwindow=gemmacoswindow
+./configure --with-pd=/Applications/Pd.app/Contents/Resources --with-defaultwindow=gemglfw3window
 ~~~
 
 If all goes off without a hitch, you can move on to...
