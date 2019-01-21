@@ -56,6 +56,31 @@ See the [other WIKI pages](Getting-Sources) where to find it.
 
 I put the sources into `~/src/puredata/externals/Gem`.
 
+### cross-compiling
+
+#### setting the target architecture
+
+Since you are cross-compiling, you must specify the *target architecture* (the CPU/System/... the resulting binary is supposed to run on), via the `--host` flag.
+
+Typical target architectures targeting Windows are:
+- `i686-w64-mingw32` for a 32bit binaries
+- `x86_64-w64-mingw32` for a 64bit binaries
+
+E.g.
+~~~sh
+$ ./configure --host=i686-w64-mingw32
+~~~
+
+#### malloc
+When cross-compiling, autotools assumes that `malloc` is not GNU-compatible,
+and does some `#define` trickery, which fails badly on C++.
+Luckily, there's a trick to force autotools into believing that malloc is fine.
+Just add `ac_cv_func_malloc_0_nonnull=yes` to the configure options, like:
+
+~~~sh
+$ ./configure --host=i686-w64-mingw32 ac_cv_func_malloc_0_nonnull=yes
+~~~
+
 
 ### third party libraries
 Gem has a plugin system which adds lot's of functionalities depending on the installed libraries.
@@ -63,8 +88,6 @@ You will need to have these libraries installed when building Gem, in order to b
 
 Here we briefly discuss the use of some (optional) 3rd-party libraries that change the behaviour of the entire Gem system.
 Also have a look at the [plugins](#plugins) section for adding even more functionality depending on 3rd-party libraries.
-
-
 
 
 #### FTGL
@@ -151,7 +174,7 @@ Next we need to run `configure` in order to detect all installed libraries and s
 
 ~~~bash
 $ ./configure                      \
-      --host=i686-w64-mingw32      \
+      --host=i686-w64-mingw32 ac_cv_func_malloc_0_nonnull=yes \
       --without-ALL                \
       --with-pd=${HOME}/lib/W32/pd \
 	  --with-ftgl                  \
@@ -165,15 +188,6 @@ The `--with-pd` option tells `configure` where to find Pd (headers and libraries
 The `--without-ALL` option disables the use of all (optional) libraries (for now; when cross-compiling, some libraries get wrongly detected to be available).
 The `--with-vfw32` option turns on video-capturing via the olde video-for-windows API.
 The `--with-ftgl` options turn on font rendering support (according to how we compiled freetype2/ftgl; see above)
-
-
-#### malloc
-When cross-compiling, autotools assumes that `malloc` is not GNU-compatible,
-and does some `#define` trickery, which fails badly on C++.
-Luckily, there's a trick to force autotools into believing that malloc is fine.
-Run this before running `./configure`:
-
-    $ export ac_cv_func_malloc_0_nonnull=yes
 
 ### Build
 
@@ -204,10 +218,10 @@ If you want (like me) to use the same source-tree for multiple configurations (e
 .../Gem$ mkdir build-w32
 .../Gem$ cd build-w32
 .../Gem/build-w32$ ./configure                        \
-                         --host=i686-w64-mingw32      \
-						 --without-ALL                \
-						 --with-pd=${HOME}/lib/W32/pd \
-						 --with-vfw32
+                        --host=i686-w64-mingw32 ac_cv_func_malloc_0_nonnull=yes \
+			--without-ALL                \
+			--with-pd=${HOME}/lib/W32/pd \
+			--with-vfw32
 .../Gem/build-w32$ make
 ~~~
 
@@ -263,6 +277,7 @@ When running Gem's `configure`, add something like the following to the configur
 
 ~~~bash
     $ ./configure \
+       [...] \
        --with-libvlc \
        --with-libvlc-cflags="-I${HOME}/lib/W32/VLC/sdk/include" \
        --with-libvlc-libs="-L${HOME}/lib/W32/VLC/sdk/lib -lvlc" \
