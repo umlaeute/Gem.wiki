@@ -268,6 +268,16 @@ OR to install to ~/Documents/Pd/externals/ (created by Deken >= 0.48.0)
 make install libdir=~/Documents/Pd/externals/ prefix=~/Documents/Pd/externals/Gem/stuff
 ~~~
 
+MORE HELP:
+Gem comes with a [localdeps.macos.sh](http://localdeps.macos.sh/) script that helps embedding libraries with a distributable directory and which is used by our [CI]
+~~~
+make install DESTDIR=$(pwd) libdir=/ extradir=/Gem 
+find Gem -type f "(" -name "*.pd_darwin" -o -name "*.d_*" -o -name "*.so") -exec .git-ci/[localdeps.macos.sh](http://localdeps.macos.sh/) {} +
+~~~
+(which will add all required dylibs to the Gem/ folder an update the rpaths in the binaries accordingly).
+After that, you can copy the Gem/ folder to another machine.
+
+
 Enabling in Pd
 --------------
 
